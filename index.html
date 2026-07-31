@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Crochet POS Pro</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<header>
+🧶 Crochet POS Pro
+</header>
+
+
+
+<nav>
+
+<button onclick="showPage('dashboard')">
+🏠 Dashboard
+</button>
+
+
+<button onclick="showPage('inventory')">
+📦 Inventory
+</button>
+
+
+<button onclick="showPage('checkout')">
+🛒 Checkout
+</button>
+
+
+<button onclick="showPage('barcodes')">
+🏷 Barcodes
+</button>
+
+
+</nav>
+
+
+
+<main>
+
+
+<section id="dashboard" class="page">
+
+
+<h1>Dashboard</h1>
+
+
+<div class="cards">
+
+
+<div class="card">
+<h2 id="totalProducts">0</h2>
+<p>Products</p>
+</div>
+
+
+<div class="card">
+<h2 id="totalStock">0</h2>
+<p>Total Stock</p>
+</div>
+
+
+<div class="card">
+<h2 id="lowStock">0</h2>
+<p>Low Stock</p>
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<section id="inventory" class="page hidden">
+
+
+<h1>📦 Inventory</h1>
+
+
+<button class="bigButton" onclick="addItem()">
+➕ Add Item
+</button>
+
+
+<div id="inventoryList"></div>
+
+
+</section>
+
+
+
+
+
+<section id="checkout" class="page hidden">
+
+<h1>🛒 Checkout</h1>
+
+
+<h2>📷 Scan Item</h2>
+
+
+<div id="checkoutScanner"></div>
+
+
+<button class="bigButton" onclick="startCheckoutScanner()">
+📷 Start Scanner
+</button>
+
+
+
+<h2>Cart</h2>
+
+
+<div id="cart"></div>
+
+
+<h2 id="cartTotal">
+Total: $0
+</h2>
+
+
+<button class="bigButton" onclick="completeSale()">
+💰 Complete Sale
+</button>
+
+
+<button class="bigButton" onclick="clearCart()">
+🗑 Clear Cart
+</button>
+
+
+</section>
+
+
+
+
+<section id="barcodes" class="page hidden">
+
+
+<h1>🏷 Barcode Center</h1>
+
+
+<button class="bigButton" onclick="makeBarcodes()">
+Generate Barcodes
+</button>
+
+
+
+<div id="barcodeList"></div>
+
+
+
+<h2>📷 Scanner</h2>
+
+
+<div id="scanner">
+
+</div>
+
+
+
+<button class="bigButton">
+➕ Add Stock Scan
+</button>
+
+
+<button class="bigButton">
+➖ Remove Stock Scan
+</button>
+
+
+<p id="scanMessage"></p>
+
+
+
+</section>
+
+
+
+</main>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+
+
+<script src="app.js"></script>
+
+
+
+</body>
+
+</html>
