@@ -1,81 +1,246 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
 
-<title>Crochet POS Pro</title>
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>POS V12</title>
+
 
 <link rel="stylesheet" href="style.css">
 
+
+<!-- Barcode Libraries -->
+
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/quagga/0.12.1/quagga.min.js"></script>
+
+
 </head>
+
 
 
 <body>
 
 
+
 <header>
-🧶 Crochet POS Pro
+
+<h1>POS</h1>
+
 </header>
 
 
 
-<nav>
 
-<button onclick="showPage('dashboard')">
-🏠 Dashboard
-</button>
-
-
-<button onclick="showPage('inventory')">
-📦 Inventory
-</button>
-
-
-<button onclick="showPage('checkout')">
-🛒 Checkout
-</button>
-
-
-<button onclick="showPage('barcodes')">
-🏷 Barcodes
-</button>
-
-
-</nav>
 
 
 
 <main>
 
 
-<section id="dashboard" class="page">
 
 
-<h1>Dashboard</h1>
 
 
-<div class="cards">
+<!-- =====================
+ DASHBOARD
+===================== -->
 
 
-<div class="card">
-<h2 id="totalProducts">0</h2>
-<p>Products</p>
+<section id="dashboard" class="page active">
+
+
+<h2>Dashboard</h2>
+
+
+
+
+<div class="dashboard-cards">
+
+
+<div class="dash-card">
+
+<h3>Products</h3>
+
+<span id="totalProducts">
+
+0
+
+</span>
+
+
 </div>
 
 
-<div class="card">
-<h2 id="totalStock">0</h2>
-<p>Total Stock</p>
+
+
+<div class="dash-card">
+
+<h3>Inventory</h3>
+
+<span id="totalInventory">
+
+0
+
+</span>
+
+
 </div>
 
 
-<div class="card">
-<h2 id="lowStock">0</h2>
-<p>Low Stock</p>
+
+
+
+<div class="dash-card">
+
+<h3>Low Stock</h3>
+
+<span id="lowStockCount">
+
+0
+
+</span>
+
+
+</div>
+
+
+
+
+
+<div class="dash-card">
+
+<h3>Sales</h3>
+
+<span id="salesCount">
+
+0
+
+</span>
+
+
 </div>
 
 
 </div>
+
+
+
+
+
+
+
+
+<div class="dashboard-section">
+
+
+<h2>⭐ Best Selling Items</h2>
+
+
+<div id="bestSellingList"></div>
+
+
+</div>
+
+
+
+
+
+
+<div class="dashboard-section">
+
+
+<h2>⚠️ Low Stock List</h2>
+
+
+<div id="lowStockList"></div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="dashboard-section">
+
+
+<h2>✅ To-Do List</h2>
+
+
+<input 
+id="todoInput"
+placeholder="Add task"
+>
+
+
+<button onclick="addTodo()">
+
+Add
+
+</button>
+
+
+
+<div id="todoList"></div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="quick-buttons">
+
+
+<button onclick="openPage('checkout')">
+
+🛒 Sale
+
+</button>
+
+
+<button onclick="openPage('products')">
+
+➕ Product
+
+</button>
+
+
+<button onclick="openPage('inventory')">
+
+📦 Inventory
+
+</button>
+
+
+<button onclick="openPage('barcode')">
+
+🏷 Barcode
+
+</button>
+
+
+
+</div>
+
+
+
+
 
 
 </section>
@@ -84,109 +249,709 @@
 
 
 
-<section id="inventory" class="page hidden">
-
-
-<h1>📦 Inventory</h1>
-
-
-<button class="bigButton" onclick="addItem()">
-➕ Add Item
-</button>
-
-
-<div id="inventoryList"></div>
-
-
-</section>
 
 
 
 
 
-<section id="checkout" class="page hidden">
-
-<h1>🛒 Checkout</h1>
 
 
-<h2>📷 Scan Item</h2>
 
 
-<div id="checkoutScanner"></div>
+<!-- =====================
+ CHECKOUT
+===================== -->
 
 
-<button class="bigButton" onclick="startCheckoutScanner()">
-📷 Start Scanner
-</button>
+<section id="checkout" class="page">
 
+
+<h2>Checkout</h2>
+
+
+
+
+<div class="checkout-top">
+
+
+<input
+
+id="productSearch"
+
+placeholder="Search products"
+
+oninput="searchCheckout()"
+
+>
+
+
+<select id="checkoutCategory">
+
+<option>
+
+All
+
+</option>
+
+</select>
+
+
+
+</div>
+
+
+
+
+
+
+<div class="checkout-layout">
+
+
+
+
+
+<div>
+
+
+<div id="checkoutProducts" class="product-grid"></div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="cart-box">
 
 
 <h2>Cart</h2>
 
 
-<div id="cart"></div>
+
+<div id="cartItems"></div>
 
 
-<h2 id="cartTotal">
-Total: $0
+
+
+
+<h2>
+
+Total $
+
+<span id="cartTotal">
+
+0.00
+
+</span>
+
+
 </h2>
 
 
-<button class="bigButton" onclick="completeSale()">
-💰 Complete Sale
-</button>
-
-
-<button class="bigButton" onclick="clearCart()">
-🗑 Clear Cart
-</button>
-
-
-</section>
 
 
 
 
-<section id="barcodes" class="page hidden">
+<button onclick="clearCart()">
 
+Clear
 
-<h1>🏷 Barcode Center</h1>
-
-
-<button class="bigButton" onclick="makeBarcodes()">
-Generate Barcodes
 </button>
 
 
 
-<div id="barcodeList"></div>
+<button onclick="checkoutPayment('Cash')">
+
+💵 Cash
+
+</button>
 
 
 
-<h2>📷 Scanner</h2>
+
+<button onclick="checkoutPayment('Card')">
+
+💳 Card
+
+</button>
 
 
-<div id="scanner">
+
 
 </div>
 
 
 
-<button class="bigButton">
-➕ Add Stock Scan
-</button>
 
 
-<button class="bigButton">
-➖ Remove Stock Scan
-</button>
 
 
-<p id="scanMessage"></p>
+</div>
 
 
 
 </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- =====================
+ PRODUCTS
+===================== -->
+
+
+<section id="products" class="page">
+
+
+<h2>Products</h2>
+
+
+
+
+<button onclick="openAddProduct()">
+
+➕ Add Product
+
+</button>
+
+
+
+
+<div id="productList"></div>
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- =====================
+ ADD / EDIT PRODUCT
+===================== -->
+
+
+<section id="productEditor" class="page">
+
+
+<h2 id="editorTitle">
+
+Add Product
+
+</h2>
+
+
+
+
+<input id="productName"
+placeholder="Product Name"
+>
+
+
+
+
+<input id="productPrice"
+type="number"
+placeholder="Price"
+>
+
+
+
+
+<input id="productStock"
+type="number"
+placeholder="Stock"
+>
+
+
+
+
+<select id="productCategory"></select>
+
+
+
+
+
+<input id="productBarcode"
+placeholder="Barcode"
+>
+
+
+
+
+<button onclick="createBarcode()">
+
+Generate Barcode
+
+</button>
+
+
+
+
+
+
+<input 
+id="productImage"
+type="file"
+accept="image/*"
+>
+
+
+
+
+
+<button onclick="saveProduct()">
+
+Save Product
+
+</button>
+
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- =====================
+ INVENTORY
+===================== -->
+
+
+<section id="inventory" class="page">
+
+
+<h2>Inventory</h2>
+
+
+
+<div id="inventoryList"></div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =====================
+ BARCODE CENTER
+===================== -->
+
+
+<section id="barcode" class="page">
+
+
+<h2>🏷 Barcode Center</h2>
+
+
+
+
+
+<div class="barcode-toolbar">
+
+
+
+<input
+
+id="barcodeSearch"
+
+placeholder="Search products"
+
+oninput="searchBarcodes()"
+
+>
+
+
+
+
+<select id="barcodeCategory">
+
+<option>
+
+All
+
+</option>
+
+</select>
+
+
+
+
+
+<select id="barcodeSize">
+
+<option value="small">
+Small
+</option>
+
+
+<option value="medium" selected>
+Medium
+</option>
+
+
+<option value="large">
+Large
+</option>
+
+</select>
+
+
+
+
+
+
+
+<button onclick="selectAllLabels()">
+
+☑ Select All
+
+</button>
+
+
+
+
+<button onclick="clearLabels()">
+
+Clear
+
+</button>
+
+
+
+
+
+
+<input
+
+id="selectedCopies"
+
+type="number"
+
+value="1"
+
+min="1"
+
+placeholder="Copies"
+
+>
+
+
+
+
+<button onclick="printSelectedLabels()">
+
+🖨 Print Selected
+
+</button>
+
+
+
+
+
+
+<button onclick="printAllLabels()">
+
+🖨 Print All
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div id="barcodeProducts"></div>
+
+
+
+
+
+
+
+
+<div id="printArea"></div>
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- =====================
+ SCANNER
+===================== -->
+
+
+<section id="scanner" class="page">
+
+
+<h2>📷 Scanner</h2>
+
+
+
+
+
+<select id="scanAction">
+
+
+<option value="cart">
+
+Add To Cart
+
+</option>
+
+
+
+<option value="add">
+
+Add Stock +1
+
+</option>
+
+
+
+<option value="remove">
+
+Remove Stock -1
+
+</option>
+
+
+
+</select>
+
+
+
+
+
+
+<div id="cameraBox"></div>
+
+
+
+
+
+<button onclick="startCameraScanner()">
+
+Start Camera
+
+</button>
+
+
+
+
+<button onclick="stopCameraScanner()">
+
+Stop Camera
+
+</button>
+
+
+
+
+
+
+
+<h3>
+
+Bluetooth / USB Scanner
+
+</h3>
+
+
+
+<input
+
+id="scannerInput"
+
+placeholder="Scan barcode here"
+
+onchange="scannerInputScan()"
+
+>
+
+
+
+
+
+
+<div id="scannerMessage"></div>
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- =====================
+ CATEGORIES
+===================== -->
+
+
+<section id="categories" class="page">
+
+
+<h2>⚙️ Categories</h2>
+
+
+
+
+
+
+<input
+
+id="newCategory"
+
+placeholder="Category Name"
+
+>
+
+
+
+
+
+<button onclick="addCategory()">
+
+Add Category
+
+</button>
+
+
+
+
+
+
+<div id="categoryList"></div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- =====================
+ SALES
+===================== -->
+
+
+<section id="sales" class="page">
+
+
+<h2>🧾 Sales History</h2>
+
+
+
+
+<div id="salesList"></div>
+
+
+
+
+<button onclick="clearSales()">
+
+Clear Sales
+
+</button>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -194,13 +959,95 @@ Generate Barcodes
 
 
 
-<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+
+
+
+
+
+
+
+
+
+<!-- =====================
+ NAVIGATION
+===================== -->
+
+
+<nav>
+
+
+<button onclick="openPage('dashboard')">
+
+⌂
+
+</button>
+
+
+
+
+<button onclick="openPage('checkout')">
+
+🛒
+
+</button>
+
+
+
+
+<button onclick="openPage('products')">
+
+📦
+
+</button>
+
+
+
+
+
+<button onclick="openPage('scanner')">
+
+📷
+
+</button>
+
+
+
+
+
+<button onclick="openPage('barcode')">
+
+🏷
+
+</button>
+
+
+
+
+
+<button onclick="openPage('categories')">
+
+⚙️
+
+</button>
+
+
+
+
+
+</nav>
+
+
+
+
+
+
+
 
 
 <script src="app.js"></script>
 
 
-
 </body>
+
 
 </html>
